@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             x:Class="PM2E330036.MainPage"
+             Title="Mi cobertura"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="*,Auto,Auto,Auto,Auto"
+          RowSpacing="10"
+          Padding="0,0,0,16">
+
+        <!-- Se inicia en False y se activa a True en código tras aceptar el permiso para evitar cierre en Android -->
+        <maps:Map x:Name="mapa"
+                  Grid.Row="0"
+                  IsShowingUser="False" />
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*"
+              RowDefinitions="Auto,Auto"
+              ColumnSpacing="10"
+              RowSpacing="8"
+              Margin="16,4,16,0">
+
+            <Button Grid.Row="0" Grid.Column="0"
+                    Text="Mi ubicación"
+                    Clicked="OnMiUbicacionClicked"
+                    BackgroundColor="#374151"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8" />
+
+            <Button Grid.Row="0" Grid.Column="1"
+                    Text="Sucursal más cercana"
+                    Clicked="OnSucursalMasCercanaClicked"
+                    BackgroundColor="#374151"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8" />
+
+            <Button Grid.Row="1" Grid.Column="0"
+                    Text="Acercar (1 km)"
+                    Clicked="OnZoomClicked"
+                    CommandParameter="1"
+                    BackgroundColor="#F3F4F6"
+                    TextColor="#1F2937"
+                    BorderColor="#9CA3AF"
+                    BorderWidth="1"
+                    CornerRadius="8" />
+
+            <Button Grid.Row="1" Grid.Column="1"
+                    Text="Alejar (10 km)"
+                    Clicked="OnZoomClicked"
+                    CommandParameter="10"
+                    BackgroundColor="#F3F4F6"
+                    TextColor="#1F2937"
+                    BorderColor="#9CA3AF"
+                    BorderWidth="1"
+                    CornerRadius="8" />
+        </Grid>
+
+        <Label x:Name="lblDistancia"
+               Grid.Row="2"
+               Text="Presione 'Sucursal más cercana' para calcular"
+               FontSize="16"
+               FontAttributes="Bold"
+               TextColor="#111827"
+               HorizontalTextAlignment="Center"
+               Margin="16,4,16,0" />
+
+        <Label x:Name="lblCobertura"
+               Grid.Row="3"
+               Text="Sin calcular"
+               FontSize="15"
+               FontAttributes="Bold"
+               TextColor="#374151"
+               BackgroundColor="#E5E7EB"
+               Padding="14,10"
+               HorizontalTextAlignment="Center"
+               Margin="24,0,24,0" />
+
+        <Label x:Name="lblEstado"
+               Grid.Row="4"
+               Text="Listo. Presione 'Mi ubicación' para leer el GPS."
+               FontSize="13"
+               TextColor="#4B5563"
+               HorizontalTextAlignment="Center"
+               Margin="16,0,16,0" />
+
+    </Grid>
+</ContentPage>
